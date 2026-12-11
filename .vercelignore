@@ -3,3 +3,8 @@
 docs
 skills-lock.json
 AGENTS.md
+# local build output / dependencies (Vercel installs and builds itself)
+node_modules
+.next
+.env*
+!.env.example
