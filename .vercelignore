@@ -1,0 +1,5 @@
+# Not needed to build or serve the site
+.claude
+docs
+skills-lock.json
+AGENTS.md
