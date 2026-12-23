@@ -64,6 +64,8 @@ export const metadata = {
   // Vercel preview deployments must not compete with production in search.
   robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
   formatDetection: { telephone: false, email: false, address: false },
+  // Google Search Console ownership (public token, not a secret)
+  verification: { google: "yB8jHzrmGWyqa-bhmPDIKbfSgBztZL6zUL0e_Zcrg60" },
 };
 
 export const viewport = {
