@@ -42,8 +42,8 @@ export const specializations = [
 export const contact = {
   email: {
     label: "Email",
-    display: "nandhu799479@gmail.com",
-    href: "mailto:nandhu799479@gmail.com",
+    display: "nandhu799470@gmail.com",
+    href: "mailto:nandhu799470@gmail.com",
     placeholder: false,
   },
   instagram: {
