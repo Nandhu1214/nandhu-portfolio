@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { getSiteUrl } from "@/lib/site-url";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -7,6 +8,7 @@ import RevealText from "@/components/effects/RevealText";
 import WorkGrid, { WorkFilters, WorkList } from "@/components/work/WorkGrid";
 import { projects } from "@/data/projects";
 import { services } from "@/data/content";
+import { driveArchive } from "@/data/site";
 
 export const metadata = {
   title: "All Work — 3D, 2D Motion & AI Video Projects",
@@ -53,6 +55,20 @@ export default function WorkIndexPage() {
           <p className="mt-6 max-w-[36rem] text-pretty text-[1.05rem] leading-relaxed text-cream/85">
             Every film in one place: 3D, 2D motion and AI-assisted pieces. Filter by service, or open any project to watch it.
           </p>
+          <a
+            href={driveArchive.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-5 inline-flex min-h-11 items-center gap-2 font-heading text-sm font-medium text-cream/80 transition-colors hover:text-ember"
+          >
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-7 text-ember transition-transform duration-500 ease-cinematic group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              strokeWidth={1.25}
+            />
+            {driveArchive.label}
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </header>
 
         <section aria-labelledby="work-list-title" data-reveal-skip className="container-x mt-12 lg:mt-16">

@@ -67,6 +67,12 @@ export const contact = {
   },
 };
 
+/** Public, view-only Google Drive folder holding the films, sorted by category. */
+export const driveArchive = {
+  label: "Full archive on Google Drive",
+  href: "https://drive.google.com/drive/folders/1WOlzhtVJTszIZ8UuU4H0E295sd8M9KyB",
+};
+
 export const projectCta = {
   label: "Start a project",
   href: `${contact.email.href}?subject=${encodeURIComponent("New project enquiry")}`,

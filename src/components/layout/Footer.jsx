@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveals from "@/components/effects/Reveals";
 import Monogram from "@/components/ui/Monogram";
-import { navigation, site } from "@/data/site";
+import { driveArchive, navigation, site } from "@/data/site";
 
 export default function Footer() {
   const year = 2026;
@@ -30,6 +30,17 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={driveArchive.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 min-w-11 items-center whitespace-nowrap font-heading text-xs uppercase tracking-[0.18em] text-cream/75 transition-colors hover:text-ember"
+              >
+                Drive archive
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
           </ul>
         </div>
 
