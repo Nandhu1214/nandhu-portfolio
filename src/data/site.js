@@ -54,8 +54,8 @@ export const contact = {
   },
   youtube: {
     label: "YouTube",
-    display: "@factverse.ml14",
-    href: "https://youtube.com/@factverse.ml14",
+    display: "@curiofilm3d",
+    href: "https://youtube.com/@curiofilm3d",
     placeholder: false,
   },
   whatsapp: {
@@ -68,7 +68,7 @@ export const contact = {
 };
 
 /** The YouTube channel the portfolio films come from. */
-export const filmChannel = { label: "CURIOFILM", href: "https://youtube.com/@curiofilm3d" };
+export const filmChannel = { label: "CURIOFILM", href: contact.youtube.href };
 
 /**
  * Public, view-only Google Drive folder, sorted by category. Hidden until it
