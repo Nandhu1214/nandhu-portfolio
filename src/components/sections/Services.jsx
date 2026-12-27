@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeading, { Rule } from "@/components/ui/SectionHeading";
 import { services } from "@/data/content";
+import { projects } from "@/data/projects";
 
 /**
  * One shared hover rhythm (timing, border, title, arrow) with a move per discipline:
@@ -29,10 +30,13 @@ export default function Services() {
         </SectionHeading>
 
         <ul className="grid gap-5 md:grid-cols-3 md:gap-4 xl:gap-5">
-          {services.map((s) => (
+          {services.map((s) => {
+            // no films for this service yet → take the visitor to the contact section instead
+            const hasWork = projects.some((p) => p.services.includes(s.id));
+            return (
             <li key={s.id} data-reveal>
               <Link
-                href={`/work?service=${s.id}`}
+                href={hasWork ? `/work?service=${s.id}` : "#contact"}
                 className="group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-cream/20 bg-[linear-gradient(180deg,rgba(89,28,24,0.55),rgba(33,11,9,0.9))] shadow-[inset_0_1px_0_rgba(248,229,203,0.08)] transition-[border-color,transform,box-shadow] duration-500 ease-cinematic hover:-translate-y-1 hover:border-ember/50 hover:shadow-[0_30px_60px_-30px_rgba(163,60,39,0.6)]">
                 <div data-reveal-clip className="relative aspect-[16/9] overflow-hidden md:aspect-[4/3] lg:aspect-[2.2/1]">
                   <Image
@@ -53,12 +57,13 @@ export default function Services() {
                   <span aria-hidden="true" className="mt-2.5 block h-px w-12 origin-left scale-x-0 bg-ember transition-transform duration-700 ease-cinematic group-hover:scale-x-100" />
                   <p className="mt-2.5 text-[0.88rem] leading-relaxed text-muted transition-colors duration-500 group-hover:text-cream/85">
                     {s.text}
-                    <span className="sr-only"> See related work.</span>
+                    <span className="sr-only">{hasWork ? " See related work." : " Enquire about this service."}</span>
                   </p>
                 </div>
               </Link>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

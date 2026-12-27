@@ -15,7 +15,7 @@ npm run build && npm start
 | Name, SEO text, site URL, nav, **contact details** | `src/data/site.js` |
 | Featured projects (titles, durations, thumbnails, **videos**, copy) | `src/data/projects.js` |
 | Services, process steps, About copy & tags | `src/data/content.js` |
-| Which 4 projects appear on the homepage | `FEATURED` in `src/data/projects.js` |
+| Which projects appear on the homepage | `FEATURED` in `src/data/projects.js` |
 | Which services a project is filed under on `/work` | `services: ["3d" \| "2d" \| "ai"]` per project |
 | Colours, fonts, utilities | `src/app/globals.css` (`@theme`) |
 
@@ -24,15 +24,14 @@ Set your domain with the `NEXT_PUBLIC_SITE_URL` env var (used for Open Graph and
 ## Pages
 
 - `/` — homepage (hero, 4 featured projects, services, process, about, contact).
-- `/work` — every project, filterable by service (`/work?service=3d|2d|ai`). Service cards on the homepage link here.
+- `/work` — every project, filterable by service (`/work?service=3d|2d|ai`). Service cards on the homepage link here when the service has a project, otherwise to Contact.
 - `/work/<slug>` — project detail with film, overview, process and stills.
 
 ## Before launch — still placeholders
 
 - **Contact**: WhatsApp is not set yet (hidden on the site until `placeholder` is false in `src/data/site.js`).
-- **New studio pieces** (made with Claude in code, voiceover + music generated in ElevenLabs): `showreel-2026`, `ember-and-oak-promo` (fictional brand), `logo-animation-pack` (ORBIT and VOLT are fictional brands), `solar-system-in-numbers` (figures from NASA planetary fact sheets). These have sound; project pages offer "Play with sound".
-- **Project films**: the four videos in `public/videos/` (10–12 s each, MP4 + WebM) are short motion pieces rendered in code for this site — a Three.js exploded smartphone, a piling-rig cutaway, a particle black hole, and a 2D Canvas power-grid explainer. Cards, posters and stills in `public/images/projects/` are frames from them. Replace them with your own full edits when ready (update `video`, `duration`, `thumbnail`, `gallery` in `src/data/projects.js`).
-- **Project descriptions & per-project process copy** are draft wording; edit to match your process.
+- **Project films**: six 3D “What If?” shorts from the CURIOFILM YouTube channel, played with `youtube-nocookie.com` only after the visitor clicks. Covers are the YouTube thumbnails; credits on each project page come from the video descriptions.
+- **Google Drive link** is hidden (`driveArchive.hidden` in `src/data/site.js`) until the folder holds these films.
 - **Service images / about camera** are low-res crops from the design reference (cleaned and upscaled). Replace files in `public/images/services` and `public/images/decorative` with original renders.
 
 ## Assets
@@ -41,7 +40,7 @@ Set your domain with the `NEXT_PUBLIC_SITE_URL` env var (used for Open Graph and
 - `public/images/profile/nandhu-cutout.webp` — background-removed version used in the hero and About (generated locally). If you replace the photo, provide a transparent PNG/WebP cutout with the same framing.
 - `public/images/decorative/hero-ribbon-render.webp` — static render of the 3D ribbon, shown on mobile, tablets, reduced-motion and low-power devices.
 - `public/og-image.jpg` — 1200×630 social preview (a capture of the hero).
-- `public/og/<slug>.jpg` — 1200×630 share images per project (cropped from each cover). Regenerate if you change a cover.
+- `public/og/<slug>.jpg` — 1200×630 share images per project (the vertical cover centred on the brand background). Regenerate if you change a cover.
 
 ## Behaviour notes
 

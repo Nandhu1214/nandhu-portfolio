@@ -39,10 +39,10 @@ export default function FeaturedProjects() {
         </div>
 
         {/* mobile: swipeable rail · tablet: 2×2 · desktop: 4 across */}
-        <ul className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 xl:grid-cols-4 xl:gap-x-5">
+        <ul className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] pb-2 sm:mx-auto sm:grid sm:max-w-[42rem] sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:max-w-none lg:grid-cols-4 lg:gap-x-5">
           {featuredProjects.map((p) => (
-            <li key={p.slug} className="w-[80%] shrink-0 snap-start sm:w-auto" data-reveal>
-              <ProjectCard project={p} sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 80vw" />
+            <li key={p.slug} className="w-[68%] shrink-0 snap-start sm:w-auto" data-reveal>
+              <ProjectCard project={p} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 320px, 68vw" />
             </li>
           ))}
         </ul>

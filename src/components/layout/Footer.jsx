@@ -30,6 +30,7 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            {!driveArchive.hidden && (
             <li>
               <a
                 href={driveArchive.href}
@@ -41,6 +42,7 @@ export default function Footer() {
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </li>
+            )}
           </ul>
         </div>
 

@@ -8,22 +8,23 @@ import RevealText from "@/components/effects/RevealText";
 import WorkGrid, { WorkFilters, WorkList } from "@/components/work/WorkGrid";
 import { projects } from "@/data/projects";
 import { services } from "@/data/content";
-import { driveArchive } from "@/data/site";
+import { driveArchive, filmChannel } from "@/data/site";
 
 export const metadata = {
-  title: "All Work — 3D, 2D Motion & AI Video Projects",
+  title: "All Work — 3D Animation Shorts",
   description:
-    "Browse every project by Nandhu: 3D product and technical animation, 2D motion explainers, kinetic typography, logo animation and AI-assisted video.",
+    "3D “What If?” animation shorts by Nandhu from the CURIOFILM channel: Thor’s hammer, Hulk, Doctor Doom and more.",
   ...(getSiteUrl() ? { alternates: { canonical: "/work" } } : {}),
   openGraph: { url: "/work", title: "All Work | Nandhu", type: "website" },
 };
 
 // Only what a card needs crosses to the client.
-const cards = projects.map(({ slug, title, category, duration, thumbnail, thumbnailAlt, video, services: tags }) => ({
+const cards = projects.map(({ slug, title, category, duration, vertical, thumbnail, thumbnailAlt, video, services: tags }) => ({
   slug,
   title,
   category,
   duration,
+  vertical,
   thumbnail,
   thumbnailAlt,
   video: video?.src ? { src: video.src, webm: video.webm } : null,
@@ -32,7 +33,10 @@ const cards = projects.map(({ slug, title, category, duration, thumbnail, thumbn
 
 const filters = [
   { id: "all", label: "All", count: cards.length },
-  ...services.map((s) => ({ id: s.id, label: s.title, count: cards.filter((c) => c.services.includes(s.id)).length })),
+  // only services that have something to show
+  ...services
+    .map((s) => ({ id: s.id, label: s.title, count: cards.filter((c) => c.services.includes(s.id)).length }))
+    .filter((f) => f.count > 0),
 ];
 
 export default function WorkIndexPage() {
@@ -53,8 +57,13 @@ export default function WorkIndexPage() {
             lines={["All", { text: "work.", highlight: true }]}
           />
           <p className="mt-6 max-w-[36rem] text-pretty text-[1.05rem] leading-relaxed text-cream/85">
-            Every film in one place: 3D, 2D motion and AI-assisted pieces. Filter by service, or open any project to watch it.
+            Fan-made 3D “What If?” shorts from my{" "}
+            <a href={filmChannel.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-colors hover:text-ember">
+              {filmChannel.label} channel<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            . Open any project to watch it.
           </p>
+          {!driveArchive.hidden && (
           <a
             href={driveArchive.href}
             target="_blank"
@@ -69,6 +78,7 @@ export default function WorkIndexPage() {
             {driveArchive.label}
             <span className="sr-only">(opens in a new tab)</span>
           </a>
+          )}
         </header>
 
         <section aria-labelledby="work-list-title" data-reveal-skip className="container-x mt-12 lg:mt-16">

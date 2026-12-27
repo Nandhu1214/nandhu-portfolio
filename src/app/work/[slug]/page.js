@@ -58,13 +58,16 @@ export default function ProjectPage({ params }) {
   );
 }
 
+/** Vertical (Shorts) films sit in a centred column that fits the screen height. */
+const VERTICAL_FILM = "mx-auto w-full max-w-[clamp(280px,44svh,420px)]";
+
 /** Same footprint as the real header + film, so nothing shifts when content arrives. */
 function ProjectSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading project…" className="container-x pt-[calc(var(--nav-h)+48px)] lg:pt-[calc(var(--nav-h)+72px)]">
       <div className="h-4 w-28 rounded bg-cream/10" />
       <div className="mt-8 h-[clamp(5rem,14vw,12rem)] max-w-[52rem] rounded bg-cream/[0.06]" />
-      <div className="mt-12 aspect-video w-full rounded-[12px] bg-cream/[0.04] lg:mt-16" />
+      <div className={`mt-12 aspect-[9/16] rounded-[12px] bg-cream/[0.04] lg:mt-16 ${VERTICAL_FILM}`} />
     </div>
   );
 }
@@ -82,11 +85,19 @@ async function ProjectContent({ params }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CreativeWork",
+        "@type": project.video?.youtubeId ? "VideoObject" : "CreativeWork",
         name: project.title,
         description: project.summary,
         genre: project.category,
         image: abs(project.thumbnail),
+        ...(project.video?.youtubeId
+          ? {
+              thumbnailUrl: abs(project.thumbnail),
+              uploadDate: project.video.uploadDate,
+              embedUrl: `https://www.youtube-nocookie.com/embed/${project.video.youtubeId}`,
+              duration: `PT${project.duration.replace(":", "M")}S`,
+            }
+          : {}),
         creator: { "@type": "Person", name: site.name },
         ...(project.year ? { dateCreated: String(project.year) } : {}),
         ...(base ? { url: abs(`/work/${project.slug}`) } : {}),
@@ -140,7 +151,7 @@ async function ProjectContent({ params }) {
         <section aria-label="Film" className="container-x mt-12 lg:mt-16">
           {/* same name as the card thumbnail → the thumbnail morphs into this frame on navigation */}
           <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
-            <div>
+            <div className={project.vertical ? VERTICAL_FILM : undefined}>
               <ProjectVideo project={project} />
             </div>
           </ViewTransition>
@@ -170,10 +181,25 @@ async function ProjectContent({ params }) {
                 </li>
               ))}
             </ul>
+            {project.credits && (
+              <div className="mt-8 max-w-[62ch] border-t border-line pt-5 text-xs leading-relaxed text-muted">
+                {project.credits.models && (
+                  <p className="mb-2">
+                    3D models from Sketchfab, modified,{" "}
+                    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ember">
+                      CC BY 4.0
+                    </a>
+                    : {project.credits.models.join("; ")}.
+                  </p>
+                )}
+                <p>{project.credits.note}</p>
+              </div>
+            )}
           </div>
         </section>
 
         {/* Creative process */}
+        {project.process?.length > 0 && (
         <section aria-labelledby="process" className="container-x mt-20 lg:mt-28">
           <div className="grid gap-10 lg:grid-cols-[minmax(220px,0.8fr)_2fr] lg:gap-20">
             <div>
@@ -195,14 +221,15 @@ async function ProjectContent({ params }) {
             </ol>
           </div>
         </section>
+        )}
 
         {/* Supporting imagery */}
         {project.gallery?.length > 0 && (
           <section aria-label="Stills" className="container-x mt-20 lg:mt-28">
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className={project.vertical ? "grid grid-cols-2 gap-4 md:grid-cols-4" : "grid gap-4 md:grid-cols-2"}>
               {project.gallery.map((src, i) => (
-                <div key={src + i} data-reveal-clip className="relative aspect-video overflow-hidden rounded-[10px] border border-cream/10">
-                  <Image src={src} alt={`${project.title} — still ${i + 1}`} fill sizes="(min-width: 768px) 50vw, 100vw" quality={85} className="object-cover" />
+                <div key={src + i} data-reveal-clip className={`relative overflow-hidden rounded-[10px] border border-cream/10 ${project.vertical ? "aspect-[9/16]" : "aspect-video"}`}>
+                  <Image src={src} alt={`${project.title} — still ${i + 1}`} fill sizes={project.vertical ? "(min-width: 768px) 25vw, 50vw" : "(min-width: 768px) 50vw, 100vw"} quality={85} className="object-cover" />
                 </div>
               ))}
             </div>
@@ -215,7 +242,7 @@ async function ProjectContent({ params }) {
           <div className="hairline mb-12" />
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
             <Link href={`/work/${next.slug}`} className="group flex items-center gap-6">
-              <div className="relative hidden aspect-[16/10] w-48 shrink-0 overflow-hidden rounded-md sm:block">
+              <div className={`relative hidden shrink-0 overflow-hidden rounded-md sm:block ${next.vertical ? "aspect-[9/16] w-24" : "aspect-[16/10] w-48"}`}>
                 <Image src={next.thumbnail} alt="" fill sizes="192px" className="object-cover transition-transform duration-1000 group-hover:scale-110" />
               </div>
               <div>

@@ -20,7 +20,7 @@ export default function ProjectCard({ project, sizes }) {
       <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
         <div
           data-reveal-clip
-          className="relative aspect-[16/10] overflow-hidden rounded-[10px] border border-cream/10 bg-deep-red/40 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] transition-shadow duration-700 group-hover:shadow-[0_30px_70px_-28px_rgba(163,60,39,0.55)]"
+          className={`relative overflow-hidden rounded-[10px] border border-cream/10 bg-deep-red/40 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] transition-shadow duration-700 group-hover:shadow-[0_30px_70px_-28px_rgba(163,60,39,0.55)] ${project.vertical ? "aspect-[9/16]" : "aspect-[16/10]"}`}
         >
           <Image
             src={project.thumbnail}

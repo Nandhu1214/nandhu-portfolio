@@ -67,8 +67,15 @@ export const contact = {
   },
 };
 
-/** Public, view-only Google Drive folder holding the films, sorted by category. */
+/** The YouTube channel the portfolio films come from. */
+export const filmChannel = { label: "CURIOFILM", href: "https://youtube.com/@curiofilm3d" };
+
+/**
+ * Public, view-only Google Drive folder, sorted by category. Hidden until it
+ * holds the films shown on the site; set `hidden: false` to link it again.
+ */
 export const driveArchive = {
+  hidden: true,
   label: "Full archive on Google Drive",
   href: "https://drive.google.com/drive/folders/1WOlzhtVJTszIZ8UuU4H0E295sd8M9KyB",
 };

@@ -51,7 +51,9 @@ export default function ProjectVideo({ project }) {
     return () => io.disconnect();
   }, []);
 
-  const frame = "relative aspect-video w-full overflow-hidden rounded-[12px] border border-cream/10 bg-black shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]";
+  const vertical = Boolean(project.vertical);
+  const frame = `relative w-full overflow-hidden rounded-[12px] border border-cream/10 bg-black shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)] ${vertical ? "aspect-[9/16]" : "aspect-video"}`;
+  const sizes = vertical ? "420px" : "(min-width: 1024px) 70vw, 100vw";
 
   if (video?.src) {
     return (
@@ -93,15 +95,15 @@ export default function ProjectVideo({ project }) {
         {loaded ? (
           <iframe
             className="absolute inset-0 h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
+            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1`}
             title={`${title} — film`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
         ) : (
           <button type="button" onClick={() => setLoaded(true)} className="group absolute inset-0" aria-label={`Play ${title}`}>
-            <Image src={thumbnail} alt={thumbnailAlt} fill sizes="(min-width: 1024px) 70vw, 100vw" quality={90} className="object-cover" preload />
-            <span className="absolute inset-0 bg-wine/30 transition-colors group-hover:bg-wine/10" />
+            <Image src={thumbnail} alt={thumbnailAlt} fill sizes={sizes} quality={90} className="object-cover" preload />
+            <span className="absolute inset-0 bg-wine/20 transition-colors group-hover:bg-wine/0" />
             <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-wine transition-transform duration-500 group-hover:scale-110">
               <Play className="ml-1 size-7 fill-wine" strokeWidth={1.5} />
             </span>
@@ -113,7 +115,7 @@ export default function ProjectVideo({ project }) {
 
   return (
     <figure className={frame}>
-      <Image src={thumbnail} alt={thumbnailAlt} fill sizes="(min-width: 1024px) 70vw, 100vw" quality={90} className="object-cover" preload />
+      <Image src={thumbnail} alt={thumbnailAlt} fill sizes={sizes} quality={90} className="object-cover" preload />
       <div className="absolute inset-0 bg-gradient-to-t from-wine/90 via-wine/30 to-transparent" />
       <figcaption className="absolute bottom-5 left-5 right-5 flex items-center gap-3 sm:bottom-7 sm:left-7">
         <span className="flex size-10 items-center justify-center rounded-full border border-cream/40 bg-wine/50 backdrop-blur-sm">

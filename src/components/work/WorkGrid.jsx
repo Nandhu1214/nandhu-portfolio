@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ProjectCard from "@/components/projects/ProjectCard";
 
-const CARD_SIZES = "(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 90vw";
+const CARD_SIZES = "(min-width: 1024px) 340px, (min-width: 768px) 30vw, (min-width: 640px) 45vw, 90vw";
 
 /** Filter chips. Each chip is a real link (URL holds the state), so it can be shared, bookmarked and opened in a new tab. */
 export function WorkFilters({ filters, active }) {
+  // "All" plus a single service would only repeat itself
+  if (filters.length < 3) return null;
   return (
     <nav aria-label="Filter work by service" className="flex flex-wrap gap-2.5">
       {filters.map((f) => {
@@ -33,7 +35,7 @@ export function WorkFilters({ filters, active }) {
 
 export function WorkList({ items }) {
   return (
-    <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:max-w-[66rem]">
       {items.map((p) => (
         <li key={p.slug}>
           <ProjectCard project={p} sizes={CARD_SIZES} />
