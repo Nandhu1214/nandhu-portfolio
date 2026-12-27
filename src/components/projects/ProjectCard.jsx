@@ -12,6 +12,8 @@ import HoverPreview from "@/components/projects/HoverPreview";
  * in the mobile swipe rail, off-screen sr-only spans escape the rail and widen the page.
  */
 export default function ProjectCard({ project, sizes }) {
+  // long films bring a short clip for the hover preview
+  const preview = project.video?.preview ?? project.video;
   return (
     <Link
       href={`/work/${project.slug}`}
@@ -30,7 +32,7 @@ export default function ProjectCard({ project, sizes }) {
             quality={85}
             className="object-cover transition-transform duration-[1200ms] ease-cinematic group-hover:scale-[1.07]"
           />
-          {project.video?.src ? <HoverPreview src={project.video.src} webm={project.video.webm} /> : null}
+          {preview?.src ? <HoverPreview src={preview.src} webm={preview.webm} /> : null}
           <div className="absolute inset-0 bg-gradient-to-t from-wine/45 via-transparent to-transparent transition-opacity duration-700 group-hover:opacity-40" />
           <div className="absolute inset-0 rounded-[10px] ring-1 ring-inset ring-cream/0 transition-[box-shadow] duration-500 group-hover:ring-ember/60" />
 
@@ -65,6 +67,7 @@ export default function ProjectCard({ project, sizes }) {
         </h3>
         <p className="mt-1 text-[0.88rem] text-muted transition-colors duration-500 group-hover:text-cream/80">
           {project.category}
+          {project.views ? ` · ${project.views} views` : null}
           {project.duration ? <span className="sr-only">, runtime {project.duration}</span> : null}
         </p>
       </div>

@@ -2,41 +2,48 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Play, Clapperboard, Volume2 } from "lucide-react";
+import { Play, Clapperboard } from "lucide-react";
+
+/** Cover image with a play button; nothing heavy loads until it is pressed. */
+function PlayButton({ onClick, title, thumbnail, thumbnailAlt, sizes }) {
+  return (
+    <button type="button" onClick={onClick} className="group absolute inset-0" aria-label={`Play ${title}`}>
+      <Image src={thumbnail} alt={thumbnailAlt} fill sizes={sizes} quality={90} className="object-cover" preload />
+      <span className="absolute inset-0 bg-wine/20 transition-colors group-hover:bg-wine/0" />
+      <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-wine transition-transform duration-500 group-hover:scale-110">
+        <Play className="ml-1 size-7 fill-wine" strokeWidth={1.5} />
+      </span>
+    </button>
+  );
+}
 
 /**
  * Project film area.
- *  - video.src       → native <video>; plays muted on loop once in view (skipped for
- *                      reduced-motion / data-saver visitors, who get poster + controls)
- *  - video.youtubeId → lightweight facade; the iframe loads only on click
- *  - no video yet    → honest "coming soon" state over the still (no fake controls)
+ *  - video.src + hasAudio → narrated film: poster and play button, plays with sound on click
+ *  - video.src            → silent loop: plays muted once in view (skipped for
+ *                           reduced-motion / data-saver visitors, who get poster + controls)
+ *  - video.youtubeId      → lightweight facade; the iframe loads only on click
+ *  - no video yet         → honest "coming soon" state over the still (no fake controls)
  */
 export default function ProjectVideo({ project }) {
   const { video, thumbnail, thumbnailAlt, title } = project;
-  const [loaded, setLoaded] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const [started, setStarted] = useState(false);
   const videoRef = useRef(null);
+  const narrated = Boolean(video?.src && video.hasAudio);
 
-  // keep the "play with sound" button in step with the native controls
-  useEffect(() => {
+  // runs inside the click itself, so the browser allows the sound
+  const playNarrated = () => {
     const el = videoRef.current;
     if (!el) return;
-    const sync = () => setMuted(el.muted);
-    el.addEventListener("volumechange", sync);
-    return () => el.removeEventListener("volumechange", sync);
-  }, []);
-
-  const playWithSound = () => {
-    const el = videoRef.current;
-    if (!el) return;
-    el.muted = false;
-    el.currentTime = 0;
+    el.controls = true;
     el.play().catch(() => {});
+    el.focus();
+    setStarted(true);
   };
 
   useEffect(() => {
     const el = videoRef.current;
-    if (!el) return;
+    if (!el || narrated) return;
     const quiet =
       window.matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
     if (quiet) return;
@@ -49,11 +56,13 @@ export default function ProjectVideo({ project }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [narrated]);
 
   const vertical = Boolean(project.vertical);
   const frame = `relative w-full overflow-hidden rounded-[12px] border border-cream/10 bg-black shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)] ${vertical ? "aspect-[9/16]" : "aspect-video"}`;
   const sizes = vertical ? "420px" : "(min-width: 1024px) 70vw, 100vw";
+
+  const poster = { title, thumbnail, thumbnailAlt, sizes };
 
   if (video?.src) {
     return (
@@ -61,9 +70,9 @@ export default function ProjectVideo({ project }) {
         <video
           ref={videoRef}
           className="h-full w-full object-cover"
-          controls
-          muted
-          loop
+          controls={!narrated || started}
+          muted={!narrated}
+          loop={!narrated}
           playsInline
           preload="none"
           poster={video.poster || thumbnail}
@@ -75,16 +84,7 @@ export default function ProjectVideo({ project }) {
           {video.captions ? <track kind="captions" src={video.captions} srcLang="en" label="English" /> : null}
           Your browser does not support HTML video.
         </video>
-        {video.hasAudio && muted && (
-          <button
-            type="button"
-            onClick={playWithSound}
-            className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-wine shadow-lg backdrop-blur-sm transition-colors hover:bg-cream"
-          >
-            <Volume2 className="size-4" strokeWidth={1.75} aria-hidden="true" />
-            Play with sound
-          </button>
-        )}
+        {narrated && !started && <PlayButton {...poster} onClick={playNarrated} />}
       </div>
     );
   }
@@ -92,7 +92,7 @@ export default function ProjectVideo({ project }) {
   if (video?.youtubeId) {
     return (
       <div className={frame}>
-        {loaded ? (
+        {started ? (
           <iframe
             className="absolute inset-0 h-full w-full"
             src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1`}
@@ -101,13 +101,7 @@ export default function ProjectVideo({ project }) {
             allowFullScreen
           />
         ) : (
-          <button type="button" onClick={() => setLoaded(true)} className="group absolute inset-0" aria-label={`Play ${title}`}>
-            <Image src={thumbnail} alt={thumbnailAlt} fill sizes={sizes} quality={90} className="object-cover" preload />
-            <span className="absolute inset-0 bg-wine/20 transition-colors group-hover:bg-wine/0" />
-            <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-wine transition-transform duration-500 group-hover:scale-110">
-              <Play className="ml-1 size-7 fill-wine" strokeWidth={1.5} />
-            </span>
-          </button>
+          <PlayButton {...poster} onClick={() => setStarted(true)} />
         )}
       </div>
     );

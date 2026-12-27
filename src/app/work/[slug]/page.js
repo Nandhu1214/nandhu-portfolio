@@ -85,17 +85,19 @@ async function ProjectContent({ params }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": project.video?.youtubeId ? "VideoObject" : "CreativeWork",
+        "@type": project.video ? "VideoObject" : "CreativeWork",
         name: project.title,
         description: project.summary,
         genre: project.category,
         image: abs(project.thumbnail),
-        ...(project.video?.youtubeId
+        ...(project.video
           ? {
               thumbnailUrl: abs(project.thumbnail),
               uploadDate: project.video.uploadDate,
-              embedUrl: `https://www.youtube-nocookie.com/embed/${project.video.youtubeId}`,
               duration: `PT${project.duration.replace(":", "M")}S`,
+              ...(project.video.youtubeId
+                ? { embedUrl: `https://www.youtube-nocookie.com/embed/${project.video.youtubeId}` }
+                : { contentUrl: abs(project.video.src) }),
             }
           : {}),
         creator: { "@type": "Person", name: site.name },
@@ -128,7 +130,7 @@ async function ProjectContent({ params }) {
           <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="eyebrow mb-4">
-                Project 0{index + 1} · {project.category}
+                Project {String(index + 1).padStart(2, "0")} · {project.category}
               </p>
               <RevealText as="h1" className="heading-xl max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)]" lines={[project.title]} />
             </div>
@@ -137,6 +139,12 @@ async function ProjectContent({ params }) {
                 <dt className="eyebrow mb-1 text-[0.6rem]">Discipline</dt>
                 <dd className="text-cream">{project.discipline}</dd>
               </div>
+              {project.views && (
+                <div>
+                  <dt className="eyebrow mb-1 text-[0.6rem]">Instagram views</dt>
+                  <dd className="tabular-nums text-cream">{project.views}</dd>
+                </div>
+              )}
               {project.duration && (
                 <div>
                   <dt className="eyebrow mb-1 text-[0.6rem]">Runtime</dt>
@@ -169,6 +177,11 @@ async function ProjectContent({ params }) {
             <p className="font-heading text-[clamp(1.3rem,2.2vw,1.85rem)] font-medium leading-snug text-cream">
               {project.summary}
             </p>
+            {project.originalTitle && (
+              <p lang="ml" className="mt-4 text-muted">
+                {project.originalTitle}
+              </p>
+            )}
             {project.description.map((para, i) => (
               <p key={i} className="mt-6 max-w-[62ch] leading-relaxed text-cream/75">
                 {para}
@@ -181,6 +194,17 @@ async function ProjectContent({ params }) {
                 </li>
               ))}
             </ul>
+            {project.source && (
+              <a
+                href={project.source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-11 items-center font-heading text-sm text-cream/80 underline underline-offset-4 transition-colors hover:text-ember"
+              >
+                {project.source.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
             {project.credits && (
               <div className="mt-8 max-w-[62ch] border-t border-line pt-5 text-xs leading-relaxed text-muted">
                 {project.credits.models && (

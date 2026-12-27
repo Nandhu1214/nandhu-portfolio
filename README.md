@@ -30,7 +30,7 @@ Set your domain with the `NEXT_PUBLIC_SITE_URL` env var (used for Open Graph and
 ## Before launch — still placeholders
 
 - **Contact**: WhatsApp is not set yet (hidden on the site until `placeholder` is false in `src/data/site.js`).
-- **Project films**: six 3D “What If?” shorts from the CURIOFILM YouTube channel, played with `youtube-nocookie.com` only after the visitor clicks. Covers are the YouTube thumbnails; credits on each project page come from the video descriptions.
+- **Project films**: four narrated Malayalam films from the CurioBuild 3D Instagram page (hosted in `public/videos/`, 12–27 MB each, loaded only on click) and six “What If?” shorts from the CURIOFILM YouTube channel (`youtube-nocookie.com`, loaded on click). Projects are ordered by views; view counts shown on two films are from 27 December 2026.
 - **Google Drive link** is hidden (`driveArchive.hidden` in `src/data/site.js`) until the folder holds these films.
 - **Service images / about camera** are low-res crops from the design reference (cleaned and upscaled). Replace files in `public/images/services` and `public/images/decorative` with original renders.
 

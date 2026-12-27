@@ -67,7 +67,10 @@ export const contact = {
   },
 };
 
-/** The YouTube channel the portfolio films come from. */
+/** The Instagram page the how-it-works films come from. */
+export const curioBuild = { label: "CurioBuild 3D", href: "https://www.instagram.com/curiobuild.3d/" };
+
+/** The YouTube channel the "What If?" shorts come from. */
 export const filmChannel = { label: "CURIOFILM", href: contact.youtube.href };
 
 /**

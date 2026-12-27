@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ProjectCard from "@/components/projects/ProjectCard";
 
-const CARD_SIZES = "(min-width: 1024px) 340px, (min-width: 768px) 30vw, (min-width: 640px) 45vw, 90vw";
+const CARD_SIZES = "(min-width: 1024px) 19vw, (min-width: 640px) 320px, 90vw";
 
 /** Filter chips. Each chip is a real link (URL holds the state), so it can be shared, bookmarked and opened in a new tab. */
 export function WorkFilters({ filters, active }) {
@@ -35,7 +35,7 @@ export function WorkFilters({ filters, active }) {
 
 export function WorkList({ items }) {
   return (
-    <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:max-w-[66rem]">
+    <ul className="grid gap-x-6 gap-y-12 sm:max-w-[42rem] sm:grid-cols-2 lg:max-w-none lg:grid-cols-5 lg:gap-x-5">
       {items.map((p) => (
         <li key={p.slug}>
           <ProjectCard project={p} sizes={CARD_SIZES} />

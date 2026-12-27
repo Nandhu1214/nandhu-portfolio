@@ -6,10 +6,12 @@
  *    shows it as a 9:16 card and player (Shorts); leave it out for 16:10 / 16:9.
  *  - video: `{ youtubeId: "xxxxxxxxxxx" }` plays from YouTube (loads only on
  *    click), OR put files in /public/videos/ and set
- *    `{ src: "/videos/file.mp4", webm: "/videos/file.webm" }`.
+ *    `{ src: "/videos/file.mp4", webm: "/videos/file.webm" }` (webm optional).
+ *    `hasAudio: true` waits for a click and plays with sound; without it the
+ *    film loops silently. `preview: { src, webm }` is the card hover clip.
  *  - share image: /public/og/<slug>.jpg (1200×630).
  *  - duration: shown on the card; keep it in sync with the video.
- *  - credits / process / gallery: optional — hidden when left out.
+ *  - views / originalTitle / reel / credits / process / gallery: optional.
  */
 
 /** A vertical 3D "What If?" short from the CURIOFILM YouTube channel. */
@@ -27,8 +29,58 @@ const whatIf = ({ youtubeId, uploadDate, ...project }) => ({
 
 const DISCLAIMER = "Fan-made 3D animation for entertainment. Not affiliated with or endorsed by Marvel Studios or Disney.";
 
+/** A narrated 3D film from the CurioBuild 3D Instagram page, hosted with the site. */
+const howItWorks = ({ uploadDate, reel, ...project }) => ({
+  category: "3D How It Works",
+  discipline: "3D",
+  services: ["3d"],
+  year: 2026,
+  vertical: true,
+  thumbnail: `/images/projects/${project.slug}-cover.webp`,
+  video: {
+    src: `/videos/${project.slug}.mp4`,
+    hasAudio: true,
+    uploadDate,
+    preview: { src: `/videos/${project.slug}-preview.mp4`, webm: `/videos/${project.slug}-preview.webm` },
+  },
+  source: { label: "Watch on Instagram", href: `https://www.instagram.com/reel/${reel}/` },
+  tools: ["3D animation", "Malayalam narration", "On-screen labels"],
+  gallery: [1, 2, 3, 4].map((n) => `/images/projects/${project.slug}-still-${n}.webp`),
+  ...project,
+});
+
 /** Every project, in display order (used by /work and project pages): most-watched first. */
 export const projects = [
+  howItWorks({
+    slug: "tapping-coconut-toddy",
+    title: "Tapping Coconut Toddy",
+    duration: "1:18",
+    uploadDate: "2026-12-26",
+    views: "2.2M+",
+    reel: "DhaMz6shOrs",
+    originalTitle: "കള്ള് ചെത്തുമ്പോൾ തെങ്ങിനെ തല്ലുന്നത് എന്തിന്?",
+    thumbnailAlt: "A 3D clay pot hanging from a coconut palm, catching sap from the tied flower stalk",
+    summary: "Why do toddy tappers beat the coconut palm? A 3D look at how the sap is coaxed out and collected.",
+    description: [
+      "The film opens up the young flower spathe to show what’s inside, then follows the tapper: working it with a bone, trimming the tip, binding it and waiting for the sap.",
+      "Drop by drop the sap runs into a clay pot, where it becomes toddy.",
+    ],
+  }),
+  howItWorks({
+    slug: "why-rubber-is-cut-at-a-slant",
+    title: "Why Rubber Is Cut at a Slant",
+    duration: "1:12",
+    uploadDate: "2026-12-25",
+    views: "440K+",
+    reel: "DhXo2G5uPk3",
+    originalTitle: "റബ്ബർ മരം ചരിച്ച് വെട്ടുന്നത് എന്തിന്?",
+    thumbnailAlt: "A see-through 3D rubber trunk showing spiralling latex vessels crossed by a slanted cut",
+    summary: "Why is a rubber tree tapped with a slanting cut? The angle decides how many latex vessels the blade opens.",
+    description: [
+      "The bark turns see-through to show latex vessels spiralling up the trunk. A slanted cut crosses them, and the latex runs down the groove, along a small spout and into the cup.",
+      "Over the following days the cut moves down the trunk, with tapping done early in the morning.",
+    ],
+  }),
   whatIf({
     slug: "thors-hammer-on-your-car",
     title: "Thor’s Hammer on Your Car",
@@ -125,6 +177,20 @@ export const projects = [
       note: DISCLAIMER,
     },
   }),
+  howItWorks({
+    slug: "latex-to-rubber-sheet",
+    title: "Latex to Rubber Sheet",
+    duration: "1:24",
+    uploadDate: "2026-12-25",
+    reel: "DhXpbPYynMd",
+    originalTitle: "റബ്ബർ പാൽ ഷീറ്റാകുന്നത് ഇങ്ങനെ",
+    thumbnailAlt: "A 3D hand-cranked roller pressing white rubber into a sheet in a plantation",
+    summary: "How white latex turns into a rubber sheet: set with acid, rolled flat, then dried and smoked.",
+    description: [
+      "A splash of acid sets the latex into a soft slab in a shallow tray. Hand-cranked rollers then squeeze it into a thin sheet.",
+      "The sheets hang up to dry before curing in a smoke house over a fire.",
+    ],
+  }),
   whatIf({
     slug: "hulk-in-your-taxi",
     title: "Hulk in Your Taxi",
@@ -139,14 +205,28 @@ export const projects = [
     ],
     credits: { note: DISCLAIMER },
   }),
+  howItWorks({
+    slug: "pressing-coconut-oil",
+    title: "Pressing Coconut Oil",
+    duration: "1:20",
+    uploadDate: "2026-12-27",
+    reel: "DhdAKpFisoe",
+    originalTitle: "ചക്കിൽ വെളിച്ചെണ്ണ ആട്ടുന്നത് ഇങ്ങനെ",
+    thumbnailAlt: "A 3D ox turning a traditional wooden oil mill beside coconut palms",
+    summary: "Coconut oil made the old way, in a wooden mill turned by an ox.",
+    description: [
+      "Coconuts are halved and dried, and the dried kernel goes into a wooden chekku, where a heavy pestle pulled round by an ox crushes it.",
+      "The oil drains into a brass pot and then settles clear.",
+    ],
+  }),
 ];
 
 /** The films shown on the homepage. Edit to change the selection. */
 export const FEATURED = [
+  "tapping-coconut-toddy",
+  "why-rubber-is-cut-at-a-slant",
   "thors-hammer-on-your-car",
   "doctor-doom-vs-the-hammer",
-  "hulks-biggest-jump",
-  "hulk-punches-thors-hammer",
 ];
 export const featuredProjects = FEATURED.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
 
